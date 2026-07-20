@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esthétics Clinical Care Center — Full Site Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { background: #FBF7EC; font-family: 'Open Sans', sans-serif; color: #1A1A1A; }
+    a { text-decoration: none; color: inherit; cursor: pointer; }
+    .h-inner { max-width: 900px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+    .eyebrow { font-size: 11px; color: #8B2E2A; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+
+    /* ============ NAV ============ */
+    .nav { background: #FBF7EC; border-bottom: 1px solid rgba(31,77,58,0.08); position: sticky; top: 0; z-index: 100; }
+    .nav .h-inner { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+    .nav .brand { display: flex; align-items: center; gap: 10px; font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; cursor: pointer; }
+    .nav .brand img { height: 34px; width: auto; }
+    .nav .menu { display: flex; gap: 4px; align-items: center; }
+    .nav .menu a { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; padding: 8px 12px; border-radius: 6px; }
+    .nav .menu a:hover { background: rgba(31,77,58,0.06); }
+    .nav .menu a.active { color: #1F4D3A; font-weight: 700; background: rgba(31,77,58,0.08); }
+    .nav .menu .book-btn { background: #1F4D3A; color: #FBF7EC; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 11px; padding: 10px 18px; margin-left: 8px; }
+    .nav .menu .book-btn:hover { background: #17392B; }
+
+    /* Dropdown menus */
+    .dd { position: relative; }
+    .dd > a i { font-size: 12px; vertical-align: -1px; margin-left: 3px; }
+    .dd-panel { display: none; position: absolute; top: 100%; left: 0; background: white; border: 1px solid rgba(31,77,58,0.12); border-radius: 10px; box-shadow: 0 8px 30px rgba(31,77,58,0.14); padding: 8px; min-width: 220px; z-index: 200; }
+    .dd.open .dd-panel { display: block; }
+    .dd-item { position: relative; }
+    .dd-item > a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 6px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: #1F4D3A; white-space: nowrap; }
+    .dd-item > a:hover { background: rgba(31,77,58,0.07); }
+    .dd-item > a i { font-size: 13px; color: #999; }
+    .dd-sub { display: none; position: absolute; top: -8px; left: 100%; background: white; border: 1px solid rgba(31,77,58,0.12); border-radius: 10px; box-shadow: 0 8px 30px rgba(31,77,58,0.14); padding: 8px; min-width: 230px; max-height: 420px; overflow-y: auto; }
+    .dd-item:hover .dd-sub { display: block; }
+    .dd-sub a { display: block; padding: 8px 12px; border-radius: 6px; font-size: 12px; color: #1A1A1A; white-space: nowrap; font-family: 'Open Sans', sans-serif; }
+    .dd-sub a:hover { background: rgba(31,77,58,0.07); color: #1F4D3A; }
+    .dd-sub .dd-viewall { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #1F4D3A; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid rgba(31,77,58,0.1); margin-bottom: 4px; }
+    /* Conditions mega panel */
+    .dd-mega { min-width: 280px; padding: 10px; max-height: 480px; overflow-y: auto; }
+    .dd.open .dd-panel.dd-mega { display: block; }
+    .dd-mega .dd-group { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; color: #8B2E2A; text-transform: uppercase; letter-spacing: 0.08em; padding: 8px 12px 2px; display: block; }
+    .dd-mega a.c-item { display: block; padding: 7px 12px; border-radius: 6px; font-size: 12px; color: #1A1A1A; font-family: 'Open Sans', sans-serif; }
+    .dd-mega a.c-item:hover { background: rgba(31,77,58,0.07); color: #1F4D3A; }
+    .dd-mega .dd-viewall { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #1F4D3A; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; padding: 10px 12px 6px; border-top: 1px solid rgba(31,77,58,0.1); margin-top: 6px; display: block; }
+
+    /* ============ SHARED ============ */
+    .hero-c { padding: 48px 24px 32px; text-align: center; max-width: 780px; margin: 0 auto; }
+    .hero-c h1 { font-family: 'Playfair Display', serif; color: #1F4D3A; font-size: 40px; font-weight: 600; margin-bottom: 16px; line-height: 1.15; letter-spacing: -0.01em; }
+    .hero-c p.intro { font-size: 15px; color: #1A1A1A; line-height: 1.65; }
+    .quick-grid { max-width: 900px; margin: 0 auto; padding: 8px 24px 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .quick-card { background: white; border: 1px solid rgba(31,77,58,0.12); border-radius: 12px; padding: 16px 14px; display: flex; align-items: center; gap: 12px; transition: all 0.15s; }
+    .quick-card:hover { border-color: #1F4D3A; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(31,77,58,0.08); }
+    .quick-card .qi { width: 38px; height: 38px; background: rgba(31,77,58,0.08); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .quick-card .qi i { font-size: 19px; color: #1F4D3A; }
+    .quick-card .qt { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: #1F4D3A; line-height: 1.3; }
+    .grid-wrap { max-width: 900px; margin: 0 auto; padding: 32px 24px 40px; border-top: 1px solid rgba(31,77,58,0.08); }
+    .grid-wrap .gt { font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 18px; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.01em; }
+    .grid-wrap .gs { font-size: 13px; color: #555; margin-bottom: 22px; }
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .t-card { background: white; border: 1px solid rgba(31,77,58,0.12); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; height: 100%; position: relative; transition: all 0.15s; }
+    .t-card:hover { border-color: #1F4D3A; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(31,77,58,0.1); }
+    .t-card .ti-box { width: 42px; height: 42px; background: linear-gradient(135deg, rgba(31,77,58,0.08), rgba(201,168,106,0.08)); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .t-card .ti-box i { font-size: 21px; color: #1F4D3A; }
+    .t-card h3 { font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+    .t-card p { font-size: 12px; color: #555; line-height: 1.55; flex: 1; }
+    .t-card .tag { position: absolute; top: 12px; right: 12px; font-size: 9px; color: #8B2E2A; background: rgba(139,46,42,0.08); padding: 3px 8px; border-radius: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .t-card .tag.pop { background: #8B2E2A; color: white; }
+    .t-card .more { font-family: 'Montserrat', sans-serif; font-size: 10px; color: #1F4D3A; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 4px; }
+    .green-band { background: #1F4D3A; color: #FBF7EC; padding: 44px 24px; text-align: center; }
+    .green-band h2 { font-family: 'Montserrat', sans-serif; color: #FBF7EC; font-size: 22px; font-weight: 600; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .green-band p { font-size: 13px; opacity: 0.9; margin: 0 auto 20px; line-height: 1.6; max-width: 560px; }
+    .green-band button { height: 50px; padding: 0 30px; background: #FFFFFF; color: #1F4D3A; border: none; border-radius: 6px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .faq-wrap { max-width: 760px; margin: 0 auto; padding: 44px 24px; }
+    .faq-wrap h2 { font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 20px; font-weight: 600; margin-bottom: 18px; letter-spacing: -0.01em; text-align: center; }
+    .faq-item { background: white; border-radius: 8px; border: 1px solid rgba(31,77,58,0.08); padding: 15px 18px; margin-bottom: 8px; }
+    .faq-item .q { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: #1F4D3A; margin-bottom: 5px; letter-spacing: -0.01em; }
+    .faq-item .a { font-size: 12px; color: #555; line-height: 1.6; }
+    .local-strip { background: #F4EFE0; text-align: center; padding: 16px 24px; }
+    .local-strip p { font-size: 11px; color: #555; line-height: 1.6; }
+    .local-strip strong { color: #1F4D3A; }
+    .band-tint { background: rgba(31,77,58,0.04); border-top: 1px solid rgba(31,77,58,0.08); border-bottom: 1px solid rgba(31,77,58,0.08); }
+    .crosslink { padding: 22px 24px; background: rgba(31,77,58,0.04); border-bottom: 1px solid rgba(31,77,58,0.08); text-align: center; font-size: 13px; color: #555; }
+    .crosslink a { color: #1F4D3A; font-weight: 600; }
+    .page { display: none; }
+    .page.visible { display: block; }
+
+    /* ============ HOME ============ */
+    .home-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; max-width: 900px; margin: 0 auto; padding: 40px 24px 36px; }
+    .home-hero .tagline { font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 17px; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 18px; }
+    .home-hero .logo-img { max-width: 280px; width: 100%; height: auto; display: block; margin-bottom: 20px; }
+    .home-hero .ctas { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .home-hero .ctas button { height: 46px; padding: 0 22px; background: #1F4D3A; color: #FBF7EC; border: none; border-radius: 6px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; }
+    .home-hero .ctas .wa { background: transparent; color: #1F4D3A; border: 1.5px solid #1F4D3A; }
+    .home-hero .trust { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: #1F4D3A; font-weight: 600; flex-wrap: wrap; }
+    .home-hero .trust .star { color: #C9A86A; }
+    .home-hero .imgwrap { border-radius: 8px; overflow: hidden; max-height: 460px; }
+    .home-hero .imgwrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cbbar { max-width: 900px; margin: -4px auto 0; padding: 0 24px 8px; }
+    .cbbar-box { background: white; border: 1px solid rgba(31,77,58,0.12); border-radius: 12px; padding: 16px 20px; display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 12px; align-items: center; box-shadow: 0 4px 16px rgba(31,77,58,0.06); }
+    .cb-label { font-family: 'Montserrat', sans-serif; font-size: 12px; color: #1F4D3A; font-weight: 700; line-height: 1.3; }
+    .cb-label small { display: block; font-size: 10px; color: #555; font-weight: 500; margin-top: 2px; font-family: 'Open Sans', sans-serif; }
+    .cbbar input { height: 44px; padding: 0 12px; border: 1px solid rgba(31,77,58,0.15); border-radius: 6px; font-family: 'Open Sans', sans-serif; font-size: 13px; width: 100%; background: #FBF7EC; }
+    .cbbar button { height: 44px; padding: 0 22px; background: #1F4D3A; color: #FBF7EC; border: none; border-radius: 6px; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+    .phil { text-align: center; padding: 52px 24px; }
+    .phil h2 { font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 28px; font-weight: 600; margin-bottom: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+    .phil blockquote { font-size: 16px; line-height: 1.7; font-style: italic; margin-bottom: 14px; max-width: 680px; margin-left: auto; margin-right: auto; }
+    .phil .attr { font-family: 'Montserrat', sans-serif; font-size: 13px; color: #1F4D3A; font-weight: 600; }
+    .phil .attr small { display: block; font-family: 'Open Sans', sans-serif; font-size: 11px; color: #555; font-weight: 500; margin-top: 4px; }
+    .home-c-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 852px; margin: 0 auto; }
+    .home-c-card { background: white; border: 1px solid rgba(31,77,58,0.12); border-radius: 12px; overflow: hidden; transition: all 0.15s; text-align: left; display: flex; flex-direction: column; }
+    .home-c-card:hover { border-color: #1F4D3A; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(31,77,58,0.1); }
+    .home-c-card .photo { height: 150px; overflow: hidden; }
+    .home-c-card .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+    .home-c-card:hover .photo img { transform: scale(1.04); }
+    .home-c-card .body { padding: 15px 18px 17px; }
+    .home-c-card h3 { font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 15px; font-weight: 600; margin-bottom: 5px; line-height: 1.3; }
+    .home-c-card p { font-size: 12px; color: #555; line-height: 1.55; }
+    .seeall { display: inline-flex; align-items: center; gap: 6px; margin-top: 22px; font-family: 'Montserrat', sans-serif; font-size: 12px; color: #1F4D3A; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; border-bottom: 1.5px solid #1F4D3A; padding-bottom: 2px; }
+    .doctor-band .h-inner { padding-top: 52px; padding-bottom: 52px; display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: center; }
+    .doctor-band .dphoto { width: 200px; height: 240px; border-radius: 12px; overflow: hidden; }
+    .doctor-band .dphoto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .doctor-band h2 { font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 26px; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.01em; }
+    .doctor-band .cred { font-family: 'Montserrat', sans-serif; font-size: 12px; color: #1F4D3A; font-weight: 600; margin-bottom: 14px; }
+    .doctor-band p.bio { font-size: 13px; line-height: 1.65; margin-bottom: 16px; }
+    .doctor-band .chips { display: flex; gap: 14px; flex-wrap: wrap; }
+    .doctor-band .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #1F4D3A; font-weight: 600; }
+    .testi { text-align: center; padding: 52px 24px; max-width: 900px; margin: 0 auto; }
+    .testi h2 { font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 26px; font-weight: 600; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .testi .sub { font-size: 13px; color: #555; margin-bottom: 24px; }
+    .testi .sub .s { color: #C9A86A; }
+    .testi .tgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: left; }
+    .testi .tcard { background: white; border-radius: 12px; padding: 18px; border: 1px solid rgba(31,77,58,0.08); }
+    .testi .stars { color: #C9A86A; margin-bottom: 8px; letter-spacing: 2px; font-size: 13px; }
+    .testi .quote { font-size: 12px; line-height: 1.6; margin-bottom: 12px; font-style: italic; }
+    .testi .who { font-family: 'Montserrat', sans-serif; font-size: 11px; color: #1F4D3A; font-weight: 600; }
+    .testi .who small { display: block; font-family: 'Open Sans', sans-serif; font-size: 10px; color: #555; font-weight: 400; margin-top: 2px; }
+    .visit { background: #1F4D3A; color: #FBF7EC; }
+    .visit .h-inner { padding-top: 52px; padding-bottom: 52px; }
+    .visit .eyebrow { color: #C9A86A; text-align: center; }
+    .visit h2 { font-family: 'Montserrat', sans-serif; color: #FBF7EC; font-size: 26px; font-weight: 600; margin-bottom: 26px; text-align: center; letter-spacing: -0.01em; }
+    .visit .vgrid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: stretch; }
+    .visit .carousel { position: relative; border-radius: 12px; overflow: hidden; background: rgba(251,247,236,0.1); min-height: 300px; }
+    .visit .slide-img { width: 100%; height: 300px; object-fit: cover; display: block; }
+    .visit .caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.65)); color: white; font-size: 11px; padding: 24px 14px 30px; text-align: center; }
+    .visit .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; background: rgba(251,247,236,0.92); color: #1F4D3A; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; z-index: 2; }
+    .visit .arrow.prev { left: 10px; } .visit .arrow.next { right: 10px; }
+    .visit .dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 2; }
+    .visit .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(251,247,236,0.5); cursor: pointer; }
+    .visit .dot.active { background: #C9A86A; }
+    .visit .vinfo { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+    .visit .vitem { display: flex; gap: 10px; align-items: flex-start; }
+    .visit .vitem i { font-size: 17px; color: #C9A86A; flex-shrink: 0; margin-top: 2px; }
+    .visit .vitem .t { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+    .visit .vitem .d { font-size: 12px; opacity: 0.85; line-height: 1.5; }
+    .visit .vbtns { display: flex; gap: 10px; margin-top: 4px; }
+    .visit .vbtns button { height: 42px; padding: 0 18px; border-radius: 6px; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+    .visit .vbtn-dir { background: #FFFFFF; color: #1F4D3A; border: none; }
+    .visit .vbtn-call { background: transparent; color: #FBF7EC; border: 1.5px solid rgba(251,247,236,0.5); }
+
+    /* ============ FLIP CARDS ============ */
+    .t-flip { perspective: 1100px; min-height: 250px; }
+    .t-flip-inner { position: relative; width: 100%; height: 100%; min-height: 250px; transition: transform 0.55s; transform-style: preserve-3d; }
+    .t-flip:hover .t-flip-inner, .t-flip.flipped .t-flip-inner { transform: rotateY(180deg); }
+    .t-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; overflow: hidden; border: 1px solid rgba(31,77,58,0.12); }
+    .t-face.front { background: #EFEAE0; }
+    .t-face.front img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .t-face.front .f-cap { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: white; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; padding: 30px 14px 12px; letter-spacing: -0.01em; }
+    .t-face.front .f-tag { position: absolute; top: 12px; right: 12px; font-size: 9px; color: white; background: rgba(31,77,58,0.92); padding: 4px 10px; border-radius: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .t-face.back { background: white; transform: rotateY(180deg); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .t-face.back h3 { font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+    .t-face.back p { font-size: 12px; color: #555; line-height: 1.55; flex: 1; }
+    .t-face.back .b-tag { font-size: 9px; color: #8B2E2A; background: rgba(139,46,42,0.08); padding: 3px 8px; border-radius: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; align-self: flex-start; }
+    .t-face.back .more { font-family: 'Montserrat', sans-serif; font-size: 10px; color: #1F4D3A; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+
+    /* ============ TREATMENTS FILM-STRIP ============ */
+    .strip-wrap { position: relative; padding: 0 24px; }
+    .strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; border-radius: 12px; }
+    .strip::-webkit-scrollbar { display: none; }
+    .strip-card { position: relative; flex: 0 0 calc((100% - 24px) / 3); aspect-ratio: 3/4; max-height: 400px; border-radius: 12px; overflow: hidden; scroll-snap-align: start; cursor: pointer; }
+    .strip-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+    .strip-card:hover img { transform: scale(1.04); }
+    .strip-tag { position: absolute; top: 12px; left: 12px; background: rgba(31,77,58,0.92); color: #FBF7EC; font-family: 'Open Sans', sans-serif; font-size: 9px; font-weight: 700; padding: 4px 10px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .strip-tag.s { background: rgba(139,46,42,0.92); }
+    .strip-cap { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.65)); color: white; font-size: 12px; font-weight: 600; padding: 26px 12px 12px; text-align: left; font-family: 'Montserrat', sans-serif; letter-spacing: -0.01em; }
+    .strip-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.95); color: #1F4D3A; border: 1px solid rgba(31,77,58,0.15); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 17px; z-index: 5; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+    .strip-arrow.prev { left: 6px; }
+    .strip-arrow.next { right: 6px; }
+    @media (max-width: 700px) {
+      .strip-card { flex: 0 0 80%; }
+      /* NAV: hamburger */
+      .nav .h-inner { flex-wrap: wrap; }
+      .nav .brand span { font-size: 14px; }
+      .nav .burger { display: flex !important; }
+      .nav .menu { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 2px; padding-top: 10px; }
+      .nav .menu.open { display: flex; }
+      .nav .menu a { padding: 11px 12px; border-radius: 8px; }
+      .dd-panel { position: static; box-shadow: none; border: none; border-left: 2px solid rgba(31,77,58,0.15); border-radius: 0; margin: 2px 0 4px 12px; min-width: 0; }
+      .dd-sub { position: static; box-shadow: none; border: none; border-left: 2px solid rgba(201,168,106,0.4); border-radius: 0; margin-left: 12px; max-height: none; }
+      .dd-mega { min-width: 0; max-height: none; }
+      /* HERO */
+      .home-hero { grid-template-columns: 1fr; gap: 20px; padding: 24px 20px 24px; }
+      .home-hero .logo-img { max-width: 220px; }
+      .home-hero .imgwrap { max-height: 340px; order: -1; }
+      .home-hero .tagline { font-size: 14px; }
+      /* CALL-BACK */
+      .cbbar-box { grid-template-columns: 1fr; gap: 10px; }
+      /* GRIDS */
+      .card-grid { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: 1fr 1fr; padding-bottom: 28px; }
+      .hero-c { padding: 32px 20px 20px; }
+      .hero-c h1 { font-size: 27px; }
+      .hero-c p.intro { font-size: 13px; }
+      /* DOCTOR */
+      .doctor-band .h-inner { grid-template-columns: 1fr; text-align: center; gap: 18px; }
+      .doctor-band .dphoto { margin: 0 auto; }
+      .doctor-band .chips { justify-content: center; }
+      /* TESTIMONIALS */
+      .testi .tgrid { grid-template-columns: 1fr; }
+      /* VISIT */
+      .visit .vgrid { grid-template-columns: 1fr; }
+      .visit .slide-img { height: 230px; }
+      /* CONDITION DETAIL */
+      .cd-hero { grid-template-columns: 1fr; gap: 18px; padding-bottom: 26px; }
+      .cd-hero .imgbox { order: -1; }
+      .cd-hero h1 { font-size: 26px; }
+      .cd-t-row { grid-template-columns: auto 1fr; }
+      .cd-t-row > i { display: none; }
+      /* CONTACT */
+      .contact-cols { grid-template-columns: 1fr !important; }
+      .map-cols { grid-template-columns: 1fr !important; }
+      /* FLIP CARDS slightly taller captions ok */
+      .phil h2 { font-size: 22px; }
+      .phil blockquote { font-size: 14px; }
+    }
+
+    /* Sticky mobile action bar */
+    .m-actionbar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 400; background: white; border-top: 1px solid rgba(31,77,58,0.15); box-shadow: 0 -4px 16px rgba(0,0,0,0.08); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); grid-template-columns: 1fr 1fr; gap: 10px; }
+    .m-actionbar a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .m-actionbar .m-call { background: #1F4D3A; color: #FBF7EC; }
+    .m-actionbar .m-wa { background: #25D366; color: white; }
+    .m-actionbar i { font-size: 18px; }
+    @media (max-width: 700px) {
+      .m-actionbar { display: grid; }
+      body { padding-bottom: 70px; }
+      .mv-btn { display: none; }
+    }
+
+    /* Mobile preview overlay */
+    .mv-btn { position: fixed; bottom: 22px; right: 22px; z-index: 500; background: #1F4D3A; color: #FBF7EC; border: none; border-radius: 30px; padding: 12px 20px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 8px; }
+    .mv-overlay { display: none; position: fixed; inset: 0; background: rgba(20,20,20,0.85); z-index: 600; align-items: center; justify-content: center; }
+    .mv-overlay.open { display: flex; }
+    .mv-phone { background: #111; border-radius: 40px; padding: 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .mv-phone iframe { width: 390px; height: min(78vh, 760px); border: none; border-radius: 28px; background: #FBF7EC; }
+    .mv-close { position: absolute; top: 20px; right: 24px; background: rgba(255,255,255,0.15); color: white; border: none; border-radius: 50%; width: 42px; height: 42px; font-size: 20px; cursor: pointer; }
+
+    /* ============ CONDITION DETAIL ============ */
+    .cd-crumb { max-width: 900px; margin: 0 auto; padding: 20px 24px 10px; font-size: 12px; color: #555; }
+    .cd-crumb a { color: #555; } .cd-crumb a:hover { color: #1F4D3A; }
+    .cd-crumb .cur { color: #1F4D3A; font-weight: 600; }
+    .cd-hero { max-width: 900px; margin: 0 auto; padding: 24px 24px 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .cd-hero h1 { font-family: 'Playfair Display', serif; color: #1F4D3A; font-size: 36px; font-weight: 600; margin-bottom: 14px; line-height: 1.15; }
+    .cd-hero p.sub { font-size: 15px; line-height: 1.65; margin-bottom: 20px; }
+    .cd-hero button { height: 48px; padding: 0 26px; background: #1F4D3A; color: #FBF7EC; border: none; border-radius: 6px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+    .cd-hero .imgbox { background: linear-gradient(135deg, rgba(31,77,58,0.08), rgba(201,168,106,0.08)); border-radius: 12px; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: #1F4D3A; }
+    .cd-under { padding: 32px 24px; }
+    .cd-under .h-inner h2 { font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 20px; font-weight: 600; margin-bottom: 14px; letter-spacing: -0.01em; }
+    .cd-under .h-inner p { font-size: 13px; line-height: 1.7; margin-bottom: 10px; }
+    .cd-treats { max-width: 900px; margin: 0 auto; padding: 36px 24px 28px; }
+    .cd-treats h2 { font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 20px; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.01em; }
+    .cd-treats .gs { font-size: 12px; color: #555; margin-bottom: 20px; }
+    .cd-t-row { background: white; border: 1px solid rgba(31,77,58,0.15); border-radius: 12px; padding: 18px 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; margin-bottom: 12px; transition: all 0.15s; }
+    .cd-t-row:hover { border-color: #1F4D3A; box-shadow: 0 4px 14px rgba(31,77,58,0.08); }
+    .cd-t-row .ibox { width: 52px; height: 52px; background: rgba(31,77,58,0.08); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .cd-t-row .ibox i { font-size: 26px; color: #1F4D3A; }
+    .cd-t-row h3 { font-family: 'Montserrat', sans-serif; color: #1F4D3A; font-size: 16px; font-weight: 600; margin-bottom: 5px; letter-spacing: -0.01em; }
+    .cd-t-row p { font-size: 12px; color: #555; line-height: 1.55; margin-bottom: 10px; }
+    .cd-t-row .pills span { font-size: 9px; padding: 4px 10px; border-radius: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 6px; }
+    .cd-t-row .pills .p1 { color: #1F4D3A; background: rgba(31,77,58,0.1); }
+    .cd-t-row .pills .p2 { color: #8B2E2A; background: rgba(139,46,42,0.08); }
+    .cd-select-bar { max-width: 900px; margin: 0 auto; padding: 14px 24px 0; display: flex; align-items: center; gap: 10px; }
+    .cd-select-bar label { font-size: 11px; color: #555; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .cd-select-bar select { font-size: 13px; padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(31,77,58,0.2); font-family: inherit; background: white; color: #1A1A1A; min-width: 240px; }
+  </style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<div class="nav">
+  <div class="h-inner">
+    <div class="brand" onclick="go('home')">
+      <img src="ESTHETICS-scaled-e1779197125539.jpg" alt="Esthétics logo">
+      <span>Esthétics Clinical Care Center</span>
+    </div>
+    <button class="burger" onclick="document.querySelector('.nav .menu').classList.toggle('open')" style="display:none;background:none;border:none;color:#1F4D3A;font-size:24px;cursor:pointer;align-items:center;"><i class="ti ti-menu-2"></i></button>
+    <div class="menu">
+      <a data-nav="home" onclick="go('home')">Home</a>
+
+      <div class="dd">
+        <a data-nav="treat" onclick="toggleDD(this)">Treatments <i class="ti ti-chevron-down"></i></a>
+        <div class="dd-panel">
+          <div class="dd-item">
+            <a onclick="go('ns')">Non-Surgical <i class="ti ti-chevron-right"></i></a>
+            <div class="dd-sub">
+              <a class="dd-viewall" onclick="go('ns')">View all non-surgical →</a>
+              <a onclick="go('ns')">Chemical peeling</a>
+              <a onclick="go('ns')">Carbon laser peeling</a>
+              <a onclick="go('ns')">Laser hair reduction</a>
+              <a onclick="go('ns')">HydraFacial</a>
+              <a onclick="go('ns')">PRP — face</a>
+              <a onclick="go('ns')">PRP — hair</a>
+              <a onclick="go('ns')">Tattoo removal</a>
+              <a onclick="go('ns')">Microneedling</a>
+              <a onclick="go('ns')">Face &amp; body contouring</a>
+              <a onclick="go('ns')">Botox</a>
+              <a onclick="go('ns')">Dermal fillers</a>
+              <a onclick="go('ns')">Alopecia &amp; hair loss</a>
+              <a onclick="go('ns')">Acne &amp; scars</a>
+              <a onclick="go('ns')">Wart removal</a>
+            </div>
+          </div>
+          <div class="dd-item">
+            <a onclick="go('s')">Surgical <i class="ti ti-chevron-right"></i></a>
+            <div class="dd-sub">
+              <a class="dd-viewall" onclick="go('s')">View all surgical →</a>
+              <a onclick="go('s')">Lip enhancement</a>
+              <a onclick="go('s')">Dimpleplasty</a>
+              <a onclick="go('s')">Facial scar revision</a>
+              <a onclick="go('s')">Genioplasty</a>
+              <a onclick="go('s')">Jaw line contouring</a>
+              <a onclick="go('s')">Facial fat grafting</a>
+              <a onclick="go('s')">Facial trauma</a>
+              <a onclick="go('s')">Face &amp; jaw fractures</a>
+              <a onclick="go('s')">Soft tissue surgery</a>
+              <a onclick="go('s')">Facial asymmetry</a>
+              <a onclick="go('s')">Jaw cysts &amp; tumors</a>
+              <a onclick="go('s')">Biopsy</a>
+            </div>
+          </div>
+          <div class="dd-item">
+            <a onclick="go('drip')">Drip <i class="ti ti-chevron-right"></i></a>
+            <div class="dd-sub">
+              <a class="dd-viewall" onclick="go('drip')">View all drips →</a>
+              <a onclick="go('drip')">Advanced IV drips</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dd">
+        <a data-nav="cond" onclick="toggleDD(this)">Conditions <i class="ti ti-chevron-down"></i></a>
+        <div class="dd-panel dd-mega">
+          <span class="dd-group">Skin</span>
+          <a class="c-item" onclick="goDetail('acne-scars')">Acne &amp; acne scars</a>
+          <a class="c-item" onclick="goDetail('wrinkles-ageing')">Wrinkles &amp; ageing</a>
+          <a class="c-item" onclick="goDetail('pigmentation')">Pigmentation &amp; uneven skin</a>
+          <a class="c-item" onclick="goDetail('sagging-skin')">Sagging skin &amp; volume loss</a>
+          <a class="c-item" onclick="goDetail('skin-health')">Skin health &amp; wellness</a>
+          <a class="c-item" onclick="goDetail('skin-growths')">Skin tags, warts &amp; moles</a>
+          <span class="dd-group">Hair</span>
+          <a class="c-item" onclick="goDetail('hair-loss')">Hair loss &amp; thinning</a>
+          <a class="c-item" onclick="goDetail('unwanted-hair')">Unwanted hair</a>
+          <span class="dd-group">Face shape</span>
+          <a class="c-item" onclick="goDetail('lip-enhancement')">Lip enhancement &amp; shape</a>
+          <a class="c-item" onclick="goDetail('jawline-chin')">Jawline, chin &amp; facial profile</a>
+          <a class="c-item" onclick="goDetail('facial-asymmetry')">Facial asymmetry &amp; trauma</a>
+          <span class="dd-group">Body</span>
+          <a class="c-item" onclick="goDetail('body-contouring')">Body contouring &amp; stubborn fat</a>
+          <a class="c-item" onclick="goDetail('tattoo-removal')">Tattoo regret</a>
+          <a class="dd-viewall" onclick="go('cond')">View all conditions →</a>
+        </div>
+      </div>
+
+      <a data-nav="about" onclick="go('about')">About</a>
+      <a data-nav="contact" onclick="go('contact')">Contact</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOME ============ -->
+<div class="page" id="page-home">
+  <div class="home-hero">
+    <div>
+      <p class="tagline">"Where Science Meets Aesthetic Excellence"</p>
+      <img class="logo-img" src="Logo%20with%20text%20450%20pixels.png" alt="Esthétics Clinical Care Center">
+      <div class="ctas">
+        <button>Book now <i class="ti ti-arrow-right" style="font-size:14px;vertical-align:-2px;margin-left:6px"></i></button>
+        <button class="wa"><i class="ti ti-brand-whatsapp" style="font-size:15px;vertical-align:-2px;margin-right:6px"></i>WhatsApp us</button>
+      </div>
+      <div class="trust">
+        <span class="star">★★★★★</span><span>4.8 · 122 Google reviews</span>
+        <span style="opacity:0.5">|</span>
+        <span><i class="ti ti-map-pin" style="font-size:12px;vertical-align:-2px"></i> Dhanori, Pune</span>
+      </div>
+    </div>
+    <div class="imgwrap"><img src="Updated%20Face%20image.png" alt="Aesthetic care at Esthétics Pune"></div>
+  </div>
+
+  <div class="cbbar">
+    <div class="cbbar-box">
+      <div class="cb-label">Request a call back<small>We call within 3 working hours</small></div>
+      <input type="text" placeholder="Name*"><input type="tel" placeholder="Phone*">
+      <button>Submit</button>
+    </div>
+  </div>
+
+  <div class="phil band-tint" style="margin-top:20px">
+    <p class="eyebrow">Our philosophy</p>
+    <h2>Reveal, don't change.</h2>
+    <blockquote>"Skin procedures and cosmetic surgeries do not have to mean changing who you are — it's about becoming the best version of yourself."</blockquote>
+    <p class="attr">— Dr Prachi Chhindam<small>MDS · Aesthetic surgery &amp; cosmetology</small></p>
+  </div>
+
+  <div style="text-align:center; padding: 52px 24px;">
+    <p class="eyebrow">What we treat</p>
+    <h2 style="font-family:'Montserrat',sans-serif;color:#1F4D3A;font-size:26px;font-weight:600;margin-bottom:8px;letter-spacing:-0.01em;">Start with your concern</h2>
+    <p style="font-size:13px;color:#555;margin-bottom:26px;">Most patients come to us with a specific concern. Here are our four most-visited.</p>
+    <div class="strip-wrap" style="max-width:950px;margin:0 auto;">
+      <button class="strip-arrow prev" data-strip="strip-cond"><i class="ti ti-chevron-left"></i></button>
+      <div class="strip" id="strip-cond">
+        <a class="strip-card" onclick="goDetail('hair-loss')">
+          <img src="website-images/photo-21.jpg" alt="Hair loss treatment Pune">
+          <div class="strip-cap">Hair loss &amp; thinning</div>
+        </a>
+        <a class="strip-card" onclick="goDetail('acne-scars')">
+          <img src="website-images/photo-22.jpg" alt="Acne scar treatment Pune">
+          <div class="strip-cap">Acne &amp; acne scars</div>
+        </a>
+        <a class="strip-card" onclick="goDetail('wrinkles-ageing')">
+          <img src="website-images/photo-18.png" alt="Anti-ageing treatment Pune">
+          <div class="strip-cap">Wrinkles &amp; ageing</div>
+        </a>
+        <a class="strip-card" onclick="goDetail('unwanted-hair')">
+          <img src="website-images/photo-11.jpg" alt="Laser hair reduction Pune">
+          <div class="strip-cap">Laser hair reduction</div>
+        </a>
+        <a class="strip-card" onclick="goDetail('pigmentation')">
+          <img src="website-images/photo-09.jpg" alt="Pigmentation treatment Pune">
+          <div class="strip-cap">Pigmentation &amp; uneven skin</div>
+        </a>
+        <a class="strip-card" onclick="goDetail('lip-enhancement')">
+          <img src="website-images/photo-19.jpg" alt="Lip enhancement Pune">
+          <div class="strip-cap">Lip enhancement &amp; shape</div>
+        </a>
+        <a class="strip-card" onclick="goDetail('jawline-chin')">
+          <img src="website-images/photo-29.jpg" alt="Jawline and chin contouring Pune">
+          <div class="strip-cap">Jawline, chin &amp; profile</div>
+        </a>
+        <a class="strip-card" onclick="goDetail('tattoo-removal')">
+          <img src="website-images/photo-15.jpg" alt="Laser tattoo removal Pune">
+          <div class="strip-cap">Tattoo regret</div>
+        </a>
+      </div>
+      <button class="strip-arrow next" data-strip="strip-cond"><i class="ti ti-chevron-right"></i></button>
+    </div>
+    <div><a class="seeall" onclick="go('cond')">See all 13 conditions <i class="ti ti-arrow-right" style="font-size:12px"></i></a></div>
+  </div>
+
+  <div class="doctor-band band-tint">
+    <div class="h-inner">
+      <div class="dphoto"><img src="website-images/photo-06.png" alt="Dr Prachi Chhindam"></div>
+      <div>
+        <p class="eyebrow">Meet our expert</p>
+        <h2>Dr Prachi Chhindam</h2>
+        <p class="cred">Consultant Facio-Maxillary Surgeon, Aesthetic Surgeon &amp; Cosmetologist · 13+ years</p>
+        <p class="bio">Trained across surgical and non-surgical aesthetics, Dr Prachi's approach starts with proper diagnosis — a scalp evaluation, blood work, or a dermatoscopic exam — before recommending treatment. No one-size-fits-all protocols.</p>
+        <div class="chips">
+          <span class="chip"><i class="ti ti-star-filled" style="color:#C9A86A"></i>4.8 · 122 Google reviews</span>
+          <span class="chip"><i class="ti ti-certificate"></i>MDS certified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TREATMENTS FILM-STRIP -->
+  <div style="text-align:center; padding: 52px 0 56px; max-width: 950px; margin: 0 auto;">
+    <p class="eyebrow">Inside our work</p>
+    <h2 style="font-family:'Montserrat',sans-serif;color:#1F4D3A;font-size:26px;font-weight:600;margin-bottom:8px;letter-spacing:-0.01em;">Treatments, up close</h2>
+    <p style="font-size:13px;color:#555;margin-bottom:26px;">Non-surgical and surgical — every procedure medically supervised.</p>
+    <div class="strip-wrap">
+      <button class="strip-arrow prev" data-strip="strip"><i class="ti ti-chevron-left"></i></button>
+      <div class="strip" id="strip">
+        <a class="strip-card" onclick="go('ns')">
+          <img src="website-images/photo-11.jpg" alt="Laser hair reduction">
+          <span class="strip-tag">Non-surgical</span>
+          <div class="strip-cap">Laser hair reduction</div>
+        </a>
+        <a class="strip-card" onclick="go('ns')">
+          <img src="website-images/photo-10.jpg" alt="Carbon laser peel">
+          <span class="strip-tag">Non-surgical</span>
+          <div class="strip-cap">Carbon laser peel</div>
+        </a>
+        <a class="strip-card" onclick="go('ns')">
+          <img src="website-images/photo-19.jpg" alt="Lip fillers">
+          <span class="strip-tag">Non-surgical</span>
+          <div class="strip-cap">Dermal fillers</div>
+        </a>
+        <a class="strip-card" onclick="go('ns')">
+          <img src="website-images/photo-16.jpg" alt="Microneedling">
+          <span class="strip-tag">Non-surgical</span>
+          <div class="strip-cap">Microneedling</div>
+        </a>
+        <a class="strip-card" onclick="go('ns')">
+          <img src="website-images/photo-14.jpg" alt="PRP for hair">
+          <span class="strip-tag">Non-surgical</span>
+          <div class="strip-cap">PRP for hair</div>
+        </a>
+        <a class="strip-card" onclick="go('s')">
+          <img src="website-images/photo-08.jpg" alt="Facial surgery planning">
+          <span class="strip-tag s">Surgical</span>
+          <div class="strip-cap">Facial surgery planning</div>
+        </a>
+        <a class="strip-card" onclick="go('s')">
+          <img src="website-images/photo-24.jpg" alt="Surgical procedure">
+          <span class="strip-tag s">Surgical</span>
+          <div class="strip-cap">In-clinic procedure</div>
+        </a>
+        <a class="strip-card" onclick="go('s')">
+          <img src="website-images/photo-23.jpg" alt="Radiofrequency removal">
+          <span class="strip-tag s">Surgical</span>
+          <div class="strip-cap">Radiofrequency removal</div>
+        </a>
+      </div>
+      <button class="strip-arrow next" data-strip="strip"><i class="ti ti-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <div class="testi">
+    <p class="eyebrow">Reviews</p>
+    <h2>What patients say</h2>
+    <p class="sub"><span class="s">★★★★★</span> &nbsp; 4.8 average · 122 verified reviews on Google</p>
+    <div class="tgrid">
+      <div class="tcard"><div class="stars">★★★★★</div><p class="quote">"Was struggling with really bad acne scars and dull skin for ages. The doctor here is amazing — she didn't just give me some random cream, we did a mix of laser and microneedling..."</p><p class="who">Sadhana Kirve<small>Google review · 1 month ago</small></p></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p class="quote">"The staff was incredibly polite and welcoming. We highly recommend this place — it's definitely great value for money."</p><p class="who">Girish Yelka<small>Local Guide · 2 years ago</small></p></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p class="quote">"[Third recent 5-star review from Google — ideally one mentioning Dr Prachi or a specific treatment by name.]"</p><p class="who">Patient name<small>Google review</small></p></div>
+    </div>
+  </div>
+
+  <div class="visit">
+    <div class="h-inner">
+      <p class="eyebrow">Visit us</p>
+      <h2>Step inside our Dhanori clinic</h2>
+      <div class="vgrid">
+        <div class="carousel">
+          <button class="arrow prev" id="c-prev"><i class="ti ti-chevron-left"></i></button>
+          <img class="slide-img" id="c-img" src="website-images/clinic-01.jpg" alt="Inside Esthétics clinic Dhanori">
+          <div class="caption" id="c-cap">Reception &amp; waiting area</div>
+          <button class="arrow next" id="c-next"><i class="ti ti-chevron-right"></i></button>
+          <div class="dots" id="c-dots"></div>
+        </div>
+        <div class="vinfo">
+          <div class="vitem"><i class="ti ti-map-pin"></i><div><p class="t">Address</p><p class="d">Shop No-105, First Floor, Goodwill Square, Siddharth Nagar, Dhanori, Pune-411015</p></div></div>
+          <div class="vitem"><i class="ti ti-clock"></i><div><p class="t">Hours</p><p class="d">Mon–Sat: 10 am – 8 pm · Sun: By appointment</p></div></div>
+          <div class="vitem"><i class="ti ti-phone"></i><div><p class="t">Phone / WhatsApp</p><p class="d">+91 91725 64219</p></div></div>
+          <div class="vitem"><i class="ti ti-mail"></i><div><p class="t">Email</p><p class="d">esthetics.pune@gmail.com</p></div></div>
+          <div class="vbtns">
+            <button class="vbtn-dir"><i class="ti ti-navigation" style="font-size:13px;vertical-align:-2px;margin-right:6px"></i>Get directions</button>
+            <button class="vbtn-call"><i class="ti ti-phone" style="font-size:13px;vertical-align:-2px;margin-right:6px"></i>Call now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="local-strip"><p>Convenient for patients from <strong>Viman Nagar, Kharadi, Yerawada, Lohegaon and Wagholi</strong> · Copyright © 2026 Esthétics Clinical Care Center</p></div>
+</div>
+
+<!-- Dynamic pages render here -->
+<div class="page" id="page-dyn"></div>
+
+<script>
+/* ================= DATA ================= */
+const NS_PAGE = {
+  h1: 'Non-surgical aesthetic treatments in Pune',
+  intro: "No incisions, minimal downtime, walk-in walk-out. From injectables to lasers to regenerative therapies — every protocol is medically supervised by Dr Prachi at our Dhanori clinic.",
+  quick: [
+    { icon: 'ti-syringe', label: 'Botox & fillers' },
+    { icon: 'ti-droplet', label: 'PRP & GFC' },
+    { icon: 'ti-bolt', label: 'Laser treatments' },
+    { icon: 'ti-sparkles', label: 'Peels & facials' }
+  ],
+  gridTitle: 'All non-surgical treatments',
+  gridSub: '14 procedures — most take 30–60 minutes with little to no downtime.',
+  treatments: [
+    { icon: 'ti-syringe', name: 'Botox / neuromodulators', img: 'website-images/photo-20.jpg', desc: 'Softens dynamic lines while preserving natural expression.', tag: 'Injectable' },
+    { icon: 'ti-droplet', name: 'Dermal fillers', img: 'website-images/photo-19.jpg', desc: 'Restores volume in cheeks, lips, jawline, and under-eyes.', tag: 'Injectable' },
+    { icon: 'ti-droplet-half', name: 'PRP — hair & face', img: 'website-images/photo-14.jpg', desc: 'Your own platelets, used to regrow hair or renew skin.', tag: 'Regenerative' },
+    { icon: 'ti-flask', name: 'Growth Factor Concentrate (GFC)', img: 'website-images/photo-13.jpg', desc: 'Next-gen regenerative therapy for hair restoration.', tag: 'Regenerative' },
+    { icon: 'ti-activity', name: 'Microneedling', img: 'website-images/photo-16.jpg', desc: 'Collagen stimulation for acne scars and skin texture.', tag: 'Regenerative' },
+    { icon: 'ti-sparkles', name: 'Chemical peels', img: 'website-images/photo-09.jpg', desc: 'Medical-grade resurfacing for acne, scars, and pigmentation.', tag: 'Resurfacing' },
+    { icon: 'ti-wand', name: 'Carbon laser peeling & toning', img: 'website-images/photo-10.jpg', desc: 'Deep-clean glow treatment; refines pores and brightens.', tag: 'Laser' },
+    { icon: 'ti-bolt', name: 'Laser hair reduction', img: 'website-images/photo-11.jpg', desc: 'Long-term hair reduction, calibrated for Indian skin.', tag: 'Laser' },
+    { icon: 'ti-eraser', name: 'Laser tattoo removal', img: 'website-images/photo-15.jpg', desc: 'Q-switched removal — full removal or fade for cover-up.', tag: 'Laser' },
+    { icon: 'ti-ripple', name: 'HydraFacial / medicated facials', img: 'website-images/photo-17.jpg', desc: 'Clinical-grade deep cleansing with active infusions.', tag: 'Facial' },
+    { icon: 'ti-vaccine-bottle', name: 'IV nutrition drips', img: 'website-images/photo-36.jpg', desc: 'Vitamin C, glutathione, B-complex — glow from within.', tag: 'Wellness' },
+    { icon: 'ti-arrow-badge-up', name: 'Thread lift', img: 'website-images/photo-28.png', desc: 'Dissolvable threads that lift and tighten sagging skin.', tag: 'Lifting' },
+    { icon: 'ti-body-scan', name: 'Face & body contouring', img: 'website-images/photo-29.jpg', desc: 'Non-surgical fat reduction for stubborn areas.', tag: 'Contouring' },
+    { icon: 'ti-stethoscope', name: 'Alopecia & hair loss treatments', img: 'website-images/photo-21.jpg', desc: 'Medical protocols customised to your diagnosis.', tag: 'Medical' }
+  ],
+  bandTitle: 'Not sure which treatment you need?',
+  bandText: "You don't have to decide. Book a consultation — Dr Prachi will assess your concern and recommend the right protocol, whether that's one treatment or a combination.",
+  faqs: [
+    { q: 'Is there downtime after non-surgical treatments?', a: "Most treatments need zero to 2 days. Peels may cause light flaking; injectables can show mild redness for a few hours. We'll tell you exactly what to expect before you book." },
+    { q: 'Are these treatments safe for Indian skin?', a: 'Yes — all our laser and peel protocols are specifically calibrated for South Asian skin tones to avoid pigmentation risks.' },
+    { q: 'How do I know if I need non-surgical or surgical?', a: "Non-surgical treats most concerns. Surgical is for permanent structural changes. Dr Prachi practises both, so her recommendation is based on your goal — not what the clinic can sell." }
+  ]
+};
+
+const S_PAGE = {
+  h1: 'Facial & aesthetic surgery in Pune',
+  intro: "For permanent structural correction — trauma repair, congenital asymmetry, or definitive enhancement. Performed by Dr Prachi, trained in maxillofacial and aesthetic surgery.",
+  quick: [
+    { icon: 'ti-medical-cross', label: 'Fix facial asymmetry' },
+    { icon: 'ti-bone', label: 'Treat jaw fractures' },
+    { icon: 'ti-user-square', label: 'Reshape chin & jawline' },
+    { icon: 'ti-scissors', label: 'Revise old scars' }
+  ],
+  gridTitle: 'All surgical procedures',
+  gridSub: '7 procedures — performed under appropriate anaesthesia with structured recovery care.',
+  treatments: [
+    { icon: 'ti-bone', name: 'Face & jaw fracture treatment', img: 'website-images/photo-32.jpg', desc: 'Surgical repair of facial and jaw fractures after accidents or trauma.', tag: 'Trauma' },
+    { icon: 'ti-medical-cross', name: 'Facial asymmetry correction', img: 'website-images/photo-27.jpg', desc: 'Structural correction of congenital or trauma-related asymmetry.', tag: 'Reconstructive' },
+    { icon: 'ti-scissors', name: 'Scar revision surgery', img: 'website-images/photo-26.jpg', desc: 'Repositioning, resurfacing, or reshaping of prominent scars.', tag: 'Reconstructive' },
+    { icon: 'ti-user-square', name: 'Genioplasty (chin surgery)', img: 'website-images/photo-29.jpg', desc: 'Permanent correction of chin position and projection.', tag: 'Enhancement' },
+    { icon: 'ti-mood-smile', name: 'Dimpleplasty', img: 'website-images/photo-25.jpg', desc: 'Creates natural-looking dimples through a small inner-cheek procedure.', tag: 'Enhancement' },
+    { icon: 'ti-heart', name: 'Surgical lip enhancement', img: 'website-images/photo-19.jpg', desc: 'Permanent lip reshaping for lasting definition and volume.', tag: 'Enhancement' },
+    { icon: 'ti-microscope', name: 'Biopsy', img: 'website-images/photo-23.jpg', desc: 'Diagnostic sampling of suspicious lesions — with fast lab turnaround.', tag: 'Diagnostic' }
+  ],
+  bandTitle: 'Considering surgery? Start with a conversation.',
+  bandText: "Surgery is a serious decision, and Dr Prachi treats it that way. Your consultation covers what's possible, what's involved, recovery time, and whether a non-surgical option could achieve your goal instead.",
+  faqs: [
+    { q: 'Where are surgical procedures performed?', a: 'Minor procedures are done in-clinic under local anaesthesia. Larger procedures are performed at a partnered hospital facility with full anaesthesia support.' },
+    { q: 'What is the typical recovery time?', a: 'Minor procedures: 3–7 days. Structural procedures like genioplasty or fracture repair: 1–2 weeks for basic activity, with complete healing over 4–6 weeks.' },
+    { q: 'Will insurance cover my procedure?', a: "Trauma and reconstructive procedures (fractures, asymmetry from injury) are often covered. Cosmetic enhancements usually are not. We'll help you understand your case before you commit." }
+  ]
+};
+
+const CONDITIONS = [
+  { id: 'hair-loss', img: 'website-images/photo-21.jpg', name: 'Hair loss & thinning', short: 'PRP, GFC, and medical protocols for pattern hair loss, alopecia, and post-illness shedding.', icon: 'ti-droplet', popular: true },
+  { id: 'acne-scars', img: 'website-images/photo-22.jpg', name: 'Acne & acne scars', short: 'Chemical peels, microneedling, and medical management for active acne and stubborn scars.', icon: 'ti-sparkles', popular: true },
+  { id: 'wrinkles-ageing', img: 'website-images/photo-18.png', name: 'Wrinkles & ageing', short: 'Botox, dermal fillers, and PRP for fine lines, forehead creases, and lost volume.', icon: 'ti-syringe', popular: true },
+  { id: 'pigmentation', img: 'website-images/photo-09.jpg', name: 'Pigmentation & uneven skin', short: 'Melasma, sun spots, and post-inflammatory pigmentation — treated by the underlying cause.', icon: 'ti-brush', popular: false },
+  { id: 'sagging-skin', img: 'website-images/photo-28.png', name: 'Sagging skin & volume loss', short: 'Fillers, threads, and PRP to restore natural definition — without a "done" look.', icon: 'ti-arrow-badge-up', popular: false },
+  { id: 'skin-health', img: 'website-images/photo-36.jpg', name: 'Skin health & wellness', short: 'IV drips, medical facials, and preventive protocols that support skin health from within.', icon: 'ti-droplet-half', popular: false },
+  { id: 'unwanted-hair', img: 'website-images/photo-11.jpg', name: 'Unwanted hair', short: 'Long-term laser hair reduction safely calibrated for South Asian skin tones.', icon: 'ti-body-scan', popular: true },
+  { id: 'lip-enhancement', img: 'website-images/photo-19.jpg', name: 'Lip enhancement & shape', short: 'Subtle fillers, permanent surgical enhancement, or regenerative lip rejuvenation.', icon: 'ti-mood-smile', popular: false },
+  { id: 'jawline-chin', img: 'website-images/photo-29.jpg', name: 'Jawline, chin & facial profile', short: 'Fillers for definition, Botox for jaw slimming, or genioplasty for permanent structural change.', icon: 'ti-user-square', popular: false },
+  { id: 'facial-asymmetry', img: 'website-images/photo-27.jpg', name: 'Facial asymmetry & trauma recovery', short: 'Reconstructive scar revision, fillers for asymmetry, and laser resurfacing for old scars.', icon: 'ti-medical-cross', popular: false },
+  { id: 'body-contouring', img: 'website-images/photo-25.jpg', name: 'Body contouring & stubborn fat', short: 'Non-surgical fat reduction for stubborn areas — belly, love handles, double chin.', icon: 'ti-body', popular: false },
+  { id: 'tattoo-removal', img: 'website-images/photo-15.jpg', name: 'Tattoo regret', short: 'Safe Q-switched laser removal for full removal or fade-for-cover-up. Suitable for Indian skin.', icon: 'ti-eraser', popular: false },
+  { id: 'skin-growths', img: 'website-images/photo-23.jpg', name: 'Skin tags, warts & moles', short: 'Same-day removal via radiofrequency, laser, or cryotherapy — after dermatoscopic evaluation.', icon: 'ti-target', popular: false }
+];
+
+const DETAIL = {
+  'hair-loss': {
+    h1: 'Hair loss treatment in Pune',
+    sub: "Hair loss can feel deeply personal — whether it's gradual thinning, patchy spots, or post-illness shedding. Most types are treatable when caught early.",
+    uTitle: 'Understanding hair loss',
+    uBody: ["Hair thinning is one of the most common concerns we see at our Pune clinic. It can be triggered by genetics, hormonal shifts, stress, nutritional gaps, or medical conditions. In many cases, it's reversible — especially when addressed early.", "Dr Prachi's approach starts with a proper scalp evaluation and blood work, so the treatment matches your specific cause."],
+    when: "If you've noticed increased shedding for over 3 months, thinning at the crown or temples, visible scalp, or patchy areas.",
+    treatments: [
+      { icon: 'ti-droplet', name: 'PRP for hair restoration', desc: "Uses your body's own platelets to naturally stimulate dormant follicles and improve density.", pills: ['Non-surgical', 'Regenerative'] },
+      { icon: 'ti-flask', name: 'Growth Factor Concentrate (GFC)', img: 'website-images/photo-13.jpg', desc: 'Next-generation regenerative therapy that reactivates hair growth using concentrated growth factors.', pills: ['Non-surgical', 'Advanced regenerative'] },
+      { icon: 'ti-stethoscope', name: 'Alopecia & hair loss treatments', img: 'website-images/photo-21.jpg', desc: 'Targeted medical therapy for pattern hair loss, alopecia areata, and diffuse thinning.', pills: ['Medical', 'Personalised'] }
+    ],
+    faqs: [
+      { q: 'How do I know if my hair loss is treatable?', a: "Most types of hair loss are treatable when caught early. We'll evaluate your scalp, review any blood work, and identify the cause before recommending a treatment." },
+      { q: 'Will the results last?', a: 'Yes, when combined with maintenance protocols.' },
+      { q: 'Are these treatments safe?', a: 'All treatments are done in-clinic under sterile protocols. PRP and GFC use your own biology — no synthetic ingredients.' }
+    ]
+  },
+  'acne-scars': {
+    h1: 'Acne & acne scar treatment in Pune',
+    sub: "Whether you're dealing with active breakouts, stubborn scars, or dark marks that won't fade — the right treatment depends on knowing exactly what type of acne you have.",
+    uTitle: 'Understanding acne & scars',
+    uBody: ["Acne isn't just about oil and dirt. It's driven by hormones, genetics, inflammation, and sometimes gut health. Scars form when acne damages deeper layers of skin.", "At our Pune clinic, Dr Prachi's approach begins with identifying whether you have active acne, post-acne scarring, or both — and whether the scarring is atrophic (indented) or hyperpigmented (dark marks)."],
+    when: "If breakouts persist despite over-the-counter treatments, scars have started forming, or dark marks aren't fading after 3+ months.",
+    treatments: [
+      { icon: 'ti-sparkles', name: 'Chemical peels', img: 'website-images/photo-09.jpg', desc: 'Medical-grade peels that resurface the top layer of skin, reducing active acne, scars, and dark marks.', pills: ['Non-surgical', 'Resurfacing'] },
+      { icon: 'ti-activity', name: 'Microneedling', img: 'website-images/photo-16.jpg', desc: 'Micro-punctures stimulate collagen renewal — highly effective for atrophic (indented) acne scars.', pills: ['Non-surgical', 'Regenerative'] },
+      { icon: 'ti-pill', name: 'Acne management protocol', desc: 'Personalised medical protocol combining topicals, oral therapy, and hormonal balancing where relevant.', pills: ['Medical', 'Personalised'] }
+    ],
+    faqs: [
+      { q: 'Can adult acne really be treated?', a: 'Yes. Adult acne often needs a hormonal or gut-health lens, not just topical treatment.' },
+      { q: 'Will chemical peels lighten my skin?', a: "Medical-grade peels don't lighten skin tone; they resurface the top layer to reduce scars and marks." },
+      { q: 'How many sessions do I need?', a: 'Depends on severity. Most patients see visible improvement in 4–6 sessions, spaced 3–4 weeks apart.' }
+    ]
+  },
+  'wrinkles-ageing': {
+    h1: 'Anti-ageing treatment in Pune',
+    sub: "Fine lines, forehead creases, crow's feet, sagging skin — signs of ageing don't have to feel inevitable.",
+    uTitle: 'Understanding wrinkles & ageing',
+    uBody: ['Skin ageing happens on multiple fronts: collagen breaks down, fat pads shift, muscle activity creates dynamic lines, and skin surface loses elasticity.', "At our Pune clinic, Dr Prachi's philosophy is 'reveal, don't change' — treatments that restore your natural features rather than alter them."],
+    when: "If you're noticing new fine lines, hollowing under the eyes or cheeks, or sagging around the jawline.",
+    treatments: [
+      { icon: 'ti-syringe', name: 'Botox / neuromodulators', img: 'website-images/photo-20.jpg', desc: "Micro-doses that relax expression muscles, softening forehead lines, frown lines, and crow's feet.", pills: ['Non-surgical', 'Injectable'] },
+      { icon: 'ti-droplet', name: 'Dermal fillers', img: 'website-images/photo-19.jpg', desc: 'Hyaluronic-acid based fillers that restore lost volume in cheeks, under-eyes, and lips.', pills: ['Non-surgical', 'Volumising'] },
+      { icon: 'ti-sparkles', name: 'PRP for face rejuvenation', desc: 'Uses your own plasma to stimulate collagen renewal from within.', pills: ['Non-surgical', 'Regenerative'] }
+    ],
+    faqs: [
+      { q: 'Will Botox freeze my face?', a: 'Not when done correctly. Modern protocols use micro-doses to soften lines while preserving natural expression.' },
+      { q: 'How long do fillers last?', a: 'Depending on the type and area, typically 6–18 months.' },
+      { q: 'Can I combine treatments in one visit?', a: 'Yes. We often combine Botox with PRP or fillers for a more comprehensive result.' }
+    ]
+  },
+  'pigmentation': {
+    h1: 'Pigmentation treatment in Pune',
+    sub: "Melasma, dark spots, tan, dullness — pigmentation is one of the trickiest skin concerns because the same brown patch can have very different causes.",
+    uTitle: 'Understanding pigmentation',
+    uBody: ['Pigmentation happens when melanin is produced unevenly. Sun exposure is the most common trigger, but hormones, skin injuries, and inflammation all contribute.', "At our Pune clinic, Dr Prachi's approach starts with correctly identifying the type of pigmentation you have — melasma, post-inflammatory hyperpigmentation, sun spots, or tan."],
+    when: "If patches have appeared over months, aren't fading with sunscreen alone, or you have specific dark spots that stand out.",
+    treatments: [
+      { icon: 'ti-brush', name: 'Chemical peels', img: 'website-images/photo-09.jpg', desc: 'Targeted peels that resurface the top layer of skin, fading pigmentation and evening out tone gradually.', pills: ['Non-surgical', 'Resurfacing'] },
+      { icon: 'ti-droplet', name: 'HydraFacial / medicated facial', desc: 'Deep cleansing plus infusion of brightening actives.', pills: ['Non-surgical', 'Brightening'] },
+      { icon: 'ti-activity', name: 'Microneedling', img: 'website-images/photo-16.jpg', desc: 'Improves skin texture and reduces stubborn pigmentation through controlled micro-injuries.', pills: ['Non-surgical', 'Regenerative'] }
+    ],
+    faqs: [
+      { q: 'Will pigmentation come back?', a: "It can, if triggers aren't addressed. Sunscreen daily and maintenance treatments are essential." },
+      { q: 'Are lasers safe for Indian skin?', a: 'Only certain types. We use protocols specifically calibrated for South Asian skin.' },
+      { q: 'How long before I see results?', a: 'Most patients see visible improvement in 4–6 weeks.' }
+    ]
+  },
+  'sagging-skin': {
+    h1: 'Skin tightening & volume in Pune',
+    sub: "As we age, skin loses collagen and fat pads shift downward — the natural definition around cheeks, jawline, and neck softens.",
+    uTitle: 'Understanding sagging skin',
+    uBody: ['Skin sags when three things change: collagen production slows, the underlying fat pads move or lose volume, and skin elasticity weakens.', "At our Pune clinic, Dr Prachi's approach is to first assess what's driving the sagging. Some patients need volume restored. Others need collagen stimulation. Many benefit from a combination."],
+    when: "If you're noticing softening along the jawline, hollow under-eyes or cheeks, or loose skin around the neck.",
+    treatments: [
+      { icon: 'ti-droplet', name: 'Dermal fillers', img: 'website-images/photo-19.jpg', desc: 'Restores lost volume in cheeks, jawline, and under-eyes with hyaluronic acid.', pills: ['Non-surgical', 'Volumising'] },
+      { icon: 'ti-sparkles', name: 'PRP for face rejuvenation', desc: 'Uses your own plasma to stimulate collagen renewal.', pills: ['Non-surgical', 'Regenerative'] },
+      { icon: 'ti-arrow-badge-up', name: 'Face lift / thread lift', desc: 'Dissolvable threads that lift and tighten sagging skin.', pills: ['Non-surgical', 'Lifting'] }
+    ],
+    faqs: [
+      { q: 'Will fillers make my face look overdone?', a: 'Not with the right approach. We use micro-amounts placed precisely where volume was lost.' },
+      { q: 'How long do thread lifts last?', a: "Typically 12–18 months. The threads dissolve, but the collagen they've stimulated stays." },
+      { q: 'Can I combine treatments?', a: 'Yes — layered results feel more natural than any single treatment.' }
+    ]
+  },
+  'skin-health': {
+    h1: 'Skin wellness & IV drips in Pune',
+    sub: "Great skin isn't just what you put on — it's what your body has to work with. IV drips, medical facials, and internal nutrition support skin health from within.",
+    uTitle: 'Understanding skin health from within',
+    uBody: ['Even the best topical skincare has limits. Real skin health depends on hydration, nutrient levels, gut health, and hormonal balance — all things that show on your face.', 'At our Pune clinic, Dr Prachi combines preventive medical care with in-clinic wellness protocols. IV nutrition drips deliver vitamins directly to your bloodstream. Medical facials work on skin surface.'],
+    when: 'If your skin feels dull, dehydrated, or tired despite good skincare — or if you want a preventive glow routine.',
+    treatments: [
+      { icon: 'ti-droplet-half', name: 'IV nutrition drips', img: 'website-images/photo-36.jpg', desc: 'Medical-grade IV drips with vitamin C, glutathione, B-complex — for brightness, energy, and hydration from within.', pills: ['Medical', 'Wellness'] },
+      { icon: 'ti-sparkles', name: 'HydraFacial / medicated facial', desc: 'Deep cleansing plus infusion of hydrating and brightening actives.', pills: ['Non-surgical', 'Brightening'] },
+      { icon: 'ti-heart', name: 'Personalised wellness protocol', desc: 'Combines blood work, nutritional guidance, and clinic treatments.', pills: ['Medical', 'Preventive'] }
+    ],
+    faqs: [
+      { q: 'How often should I get IV drips?', a: 'For general wellness, monthly. For a wedding or event, closer sessions leading up.' },
+      { q: 'Are IV drips safe?', a: 'Yes, when done by trained medical staff with proper screening. Dr Prachi personally reviews health parameters before any drip.' },
+      { q: "What's the difference between a medical facial and a regular facial?", a: 'Medical facials use clinical-grade actives, are done by trained staff, and are safe to repeat monthly.' }
+    ]
+  },
+  'unwanted-hair': {
+    h1: 'Laser hair reduction in Pune',
+    sub: "Shaving, waxing, threading — temporary fixes for a persistent problem. Laser hair reduction offers a real long-term solution, safely calibrated for Indian skin.",
+    uTitle: 'Understanding unwanted hair',
+    uBody: ['Unwanted hair growth is often driven by genetics or hormonal factors. For many patients daily grooming becomes a source of stress.', "At our Pune clinic, Dr Prachi's approach focuses on evidence-based laser protocols specifically calibrated for South Asian skin tones."],
+    when: "If you're spending significant time on hair removal, dealing with ingrown hairs, or want a long-term solution.",
+    treatments: [
+      { icon: 'ti-mood-smile', name: 'Laser hair reduction (face)', desc: 'Precision laser for upper lip, chin, jawline, and cheeks.', pills: ['Non-surgical', 'Face'] },
+      { icon: 'ti-body-scan', name: 'Laser hair reduction (body)', desc: 'Long-term hair reduction for underarms, arms, legs, back, and bikini.', pills: ['Non-surgical', 'Body'] },
+      { icon: 'ti-stethoscope', name: 'Hormonal hair growth protocols', desc: 'For patients with PCOS or hormonal drivers.', pills: ['Medical', 'Hormonal'] }
+    ],
+    faqs: [
+      { q: 'Is laser safe for Indian skin?', a: 'Yes, when using the right laser. We use protocols specifically calibrated for South Asian skin tones.' },
+      { q: 'How many sessions will I need?', a: 'Most patients see 70–80% reduction in 6–8 sessions.' },
+      { q: 'Is it painful?', a: 'Modern lasers include cooling technology. Most patients describe it as mildly warm.' }
+    ]
+  },
+  'lip-enhancement': {
+    h1: 'Lip enhancement in Pune',
+    sub: "Whether you want fuller lips, better definition, or a small correction to symmetry — modern lip treatments can be as subtle or as bold as you want.",
+    uTitle: 'Understanding lip enhancement',
+    uBody: ['Lip shape and volume change over time. For some, lips have always been thin, uneven, or lacking definition.', "At our Pune clinic, Dr Prachi's approach is always conservative first. Most patients want subtle enhancement, better definition, and correction of asymmetry."],
+    when: 'If you want more definition, subtle volume, corrected asymmetry, or a permanent shape change.',
+    treatments: [
+      { icon: 'ti-droplet', name: 'Dermal fillers (lips)', desc: 'Hyaluronic acid fillers that add subtle volume or shape lips precisely.', pills: ['Non-surgical', 'Volumising'] },
+      { icon: 'ti-scissors', name: 'Surgical lip enhancement', img: 'website-images/photo-19.jpg', desc: 'Permanent reshaping through minor surgical technique.', pills: ['Surgical', 'Permanent'] },
+      { icon: 'ti-sparkles', name: 'Lip rejuvenation (PRP + microneedling)', desc: 'For lip lines, dullness, or dryness.', pills: ['Non-surgical', 'Regenerative'] }
+    ],
+    faqs: [
+      { q: 'Will my lips look natural?', a: 'Yes. We use micro-amounts and build gradually.' },
+      { q: 'How long do lip fillers last?', a: 'Typically 6–12 months.' },
+      { q: 'Are lip fillers painful?', a: 'We use numbing before injection. Swelling settles in 2–3 days.' }
+    ]
+  },
+  'jawline-chin': {
+    h1: 'Jawline & chin contouring in Pune',
+    sub: "The jawline defines the lower face — its shape, its balance, its projection. Modern treatments range from subtle contouring to permanent surgical enhancement.",
+    uTitle: 'Understanding jawline & chin definition',
+    uBody: ['The jawline is one of the most defining features of a face. Some people are born with a receding chin or asymmetrical jaw, others develop softening over time.', "At our Pune clinic, Dr Prachi's approach considers the whole facial profile — how the chin, jawline, and neck relate to each other."],
+    when: 'If you want a more defined jawline, better chin projection, jaw slimming, or a permanent surgical enhancement.',
+    treatments: [
+      { icon: 'ti-droplet', name: 'Dermal fillers (jawline & chin)', desc: 'Adds definition and projection to jawline and chin.', pills: ['Non-surgical', 'Contouring'] },
+      { icon: 'ti-syringe', name: 'Botox (jaw slimming)', desc: 'Relaxes the masseter muscle to slim a square jawline gradually.', pills: ['Non-surgical', 'Slimming'] },
+      { icon: 'ti-medical-cross', name: 'Genioplasty (chin surgery)', img: 'website-images/photo-29.jpg', desc: 'Permanent structural correction of chin position or projection.', pills: ['Surgical', 'Permanent'] }
+    ],
+    faqs: [
+      { q: 'How is jaw slimming with Botox different from a chin implant?', a: 'Botox is temporary muscle relaxation. Chin surgery is a permanent structural change.' },
+      { q: 'How long does jawline filler last?', a: 'In the jaw area, fillers typically last 12–18 months.' },
+      { q: 'Is genioplasty a big surgery?', a: 'Done under sedation, takes 1–2 hours, and recovery is 5–7 days for basic activity.' }
+    ]
+  },
+  'facial-asymmetry': {
+    h1: 'Scar revision & asymmetry treatment in Pune',
+    sub: "Whether it's asymmetry from birth, scars from an old injury, or lasting effects of an accident — modern reconstructive treatments can restore balance and confidence.",
+    uTitle: 'Understanding facial asymmetry & scar recovery',
+    uBody: ['No face is perfectly symmetrical — but pronounced asymmetry, whether congenital or from trauma, can affect how you feel about your appearance. Scars from accidents, burns, or surgery may fade with time, but rarely disappear on their own.', 'At our Pune clinic, Dr Prachi combines her medical training in aesthetic surgery with modern non-surgical techniques — scar revision surgery, dermal fillers to correct volume asymmetry, or laser resurfacing for scar texture.'],
+    when: 'If you have pronounced facial asymmetry, visible scars from injury or surgery, or are recovering from a facial trauma.',
+    treatments: [
+      { icon: 'ti-medical-cross', name: 'Scar revision surgery', img: 'website-images/photo-26.jpg', desc: 'Precise surgical correction of prominent scars — repositioning, resurfacing, or reshaping.', pills: ['Surgical', 'Reconstructive'] },
+      { icon: 'ti-droplet', name: 'Dermal fillers (asymmetry)', desc: 'Volume correction for uneven cheeks, jawline, or under-eyes — subtle rebalancing.', pills: ['Non-surgical', 'Corrective'] },
+      { icon: 'ti-activity', name: 'Laser scar treatment', desc: 'Fractional laser resurfacing for old surgical scars, burn marks, or trauma-related texture changes.', pills: ['Non-surgical', 'Resurfacing'] }
+    ],
+    faqs: [
+      { q: 'Can old scars be improved?', a: 'Yes. Even scars from years ago can be significantly improved. Complete removal is rare, but visible improvement is common.' },
+      { q: 'How does Dr Prachi decide between surgical and non-surgical?', a: 'Deep or raised scars often need revision surgery. Textural or discoloured scars respond well to laser or microneedling.' },
+      { q: 'How long is recovery from scar revision?', a: 'Typically 5–10 days for basic healing, with continued fading over 3–6 months.' }
+    ]
+  },
+  'body-contouring': {
+    h1: 'Body contouring in Pune',
+    sub: "Some fat areas — the lower belly, love handles, chin, inner thighs — don't respond to diet or exercise. Targeted non-surgical contouring can redefine them safely.",
+    uTitle: 'Understanding body contouring',
+    uBody: ["Stubborn fat pockets stay put even after weight loss because certain fat cells are genetically resistant to diet and exercise. This isn't a discipline problem — it's biology.", "At our Pune clinic, Dr Prachi's approach starts with realistic expectations. Contouring works best on patients close to their target weight — not as a weight-loss solution."],
+    when: 'If you have specific stubborn fat areas that resist diet and exercise — belly, love handles, chin, thighs, or arms.',
+    treatments: [
+      { icon: 'ti-body-scan', name: 'Face & body contouring', img: 'website-images/photo-29.jpg', desc: 'Non-surgical fat reduction using targeted energy — ideal for belly, love handles, arms, and thighs.', pills: ['Non-surgical', 'Contouring'] },
+      { icon: 'ti-mood-smile', name: 'Double chin reduction', desc: 'Targeted reduction of submental fat under the chin.', pills: ['Non-surgical', 'Face'] },
+      { icon: 'ti-sparkles', name: 'Carbon laser peel', desc: 'Combined tightening and resurfacing — helps skin retract as underlying fat reduces.', pills: ['Non-surgical', 'Tightening'] }
+    ],
+    faqs: [
+      { q: 'Is this a weight-loss treatment?', a: 'No. Body contouring targets specific stubborn fat pockets, not overall weight.' },
+      { q: 'How long before I see results?', a: 'Visible changes start at 4–6 weeks, with full results at 12 weeks.' },
+      { q: 'Do I need multiple sessions?', a: 'Most areas need 2–4 sessions, spaced 4 weeks apart.' }
+    ]
+  },
+  'tattoo-removal': {
+    h1: 'Laser tattoo removal in Pune',
+    sub: "Whether you want a tattoo fully gone or lightened enough to cover with new art — modern laser removal offers a safe, effective path forward.",
+    uTitle: 'Understanding tattoo removal',
+    uBody: ["Tattoo ink sits deep in the dermis. Laser removal breaks the ink particles into smaller fragments that your immune system clears gradually.", 'At our Pune clinic, Dr Prachi uses Q-switched laser protocols proven safe for Indian skin. Removal is done in stages — usually 6–10 sessions spaced 6–8 weeks apart.'],
+    when: 'If you want a tattoo fully removed, faded for cover-up, or partially lightened.',
+    treatments: [
+      { icon: 'ti-eraser', name: 'Laser tattoo removal', img: 'website-images/photo-15.jpg', desc: 'Precision Q-switched laser breaks ink particles safely — full removal or partial fade.', pills: ['Non-surgical', 'Laser'] },
+      { icon: 'ti-brush', name: 'Fade for cover-up', desc: 'Partial removal that lightens the tattoo enough for an artist to cover it with new work.', pills: ['Non-surgical', 'Partial'] },
+      { icon: 'ti-shield-check', name: 'Post-laser skin care', desc: 'Structured aftercare to prevent pigmentation, blistering, or scarring between sessions.', pills: ['Medical', 'Recovery'] }
+    ],
+    faqs: [
+      { q: 'Will removal leave a scar?', a: 'When done correctly, no. Modern Q-switched lasers target ink without damaging surrounding tissue.' },
+      { q: 'Can any tattoo be removed?', a: 'Most can. Black ink responds fastest. Coloured inks take longer.' },
+      { q: 'Is it painful?', a: 'It feels like a rubber band snap. We use numbing cream and cooling to make it manageable.' }
+    ]
+  },
+  'skin-growths': {
+    h1: 'Skin tag, wart & mole removal in Pune',
+    sub: "Small skin growths — tags, warts, benign moles — are usually harmless but can be uncomfortable or unwelcome. Removal is quick, precise, and done in-clinic.",
+    uTitle: 'Understanding skin growths',
+    uBody: ['Skin tags appear where skin folds. Warts are viral. Moles are pigmented spots that most people have from birth. Most are harmless — but any changing mole should be evaluated.', "At our Pune clinic, Dr Prachi's approach is thorough evaluation first — dermatoscopy for moles, clinical exam for tags and warts — before choosing the right removal technique."],
+    when: 'If a growth is bothering you cosmetically, causing friction, or a mole has changed in size, colour, or shape.',
+    treatments: [
+      { icon: 'ti-bolt', name: 'Radiofrequency removal', desc: 'Precise removal of skin tags and small growths in a single sitting.', pills: ['Medical', 'Same-day'] },
+      { icon: 'ti-target', name: 'Laser mole removal', desc: 'Targeted laser for benign moles after dermatoscopic evaluation.', pills: ['Medical', 'Precision'] },
+      { icon: 'ti-virus', name: 'Wart treatment', desc: 'Cryotherapy or radiofrequency for viral warts — chosen based on location and size.', pills: ['Medical', 'Personalised'] }
+    ],
+    faqs: [
+      { q: 'Will removal leave a scar?', a: 'For most tags and small growths — minimal to no scar. For larger moles, a fine mark may remain but fades over months.' },
+      { q: 'Should I be worried about my mole?', a: 'Most moles are harmless. We do dermatoscopic evaluation first to rule out concerns.' },
+      { q: 'How long does removal take?', a: 'Most small removals take 10–15 minutes and are done in a single visit.' }
+    ]
+  }
+};
+
+const DRIP_PAGE = {
+  h1: 'IV drip treatments in Pune',
+  intro: "Medical-grade IV nutrition, administered in-clinic with proper screening. Vitamins delivered directly to your bloodstream — for skin brightness, energy, and recovery.",
+  quick: [
+    { icon: 'ti-droplet-half', label: 'Glow & brightening' },
+    { icon: 'ti-battery-3', label: 'Energy & recovery' },
+    { icon: 'ti-shield-check', label: 'Immunity support' },
+    { icon: 'ti-calendar-event', label: 'Pre-event prep' }
+  ],
+  gridTitle: 'Drip treatments',
+  gridSub: 'All drips administered by trained medical staff after health screening.',
+  treatments: [
+    { icon: 'ti-droplet-half', name: 'Advanced IV drips', img: 'website-images/photo-36.jpg', desc: 'Vitamin C, glutathione, B-complex and customised blends — for brightness, hydration, and energy from within.', tag: 'Wellness' }
+  ],
+  bandTitle: 'Curious if a drip is right for you?',
+  bandText: "Dr Prachi personally reviews your health parameters before recommending any drip. Book a consultation and we'll build a protocol around your goals.",
+  faqs: [
+    { q: 'Are IV drips safe?', a: 'Yes, when done by trained medical staff with proper screening. Dr Prachi personally reviews health parameters before any drip.' },
+    { q: 'How often should I get a drip?', a: 'For general wellness, monthly. For a wedding or event, closer sessions leading up. We advise based on your health and goals.' },
+    { q: 'How long does a session take?', a: 'Typically 45–60 minutes, in a comfortable reclining chair at our Dhanori clinic.' }
+  ]
+};
+
+/* ================= RENDERERS ================= */
+const dyn = document.getElementById('page-dyn');
+const homeEl = document.getElementById('page-home');
+
+function quickCards(items) {
+  return '<div class="quick-grid">' + items.map(q => `
+    <a class="quick-card"><div class="qi"><i class="ti ${q.icon}"></i></div><div class="qt">${q.label}</div></a>
+  `).join('') + '</div>';
+}
+
+function greenBand(title, text) {
+  return `<div class="green-band"><h2>${title}</h2><p>${text}</p><button>Book a consultation</button></div>`;
+}
+
+function faqBlock(list, heading) {
+  return `<div class="faq-wrap"><h2>${heading}</h2>` + list.map(f => `
+    <div class="faq-item"><p class="q">${f.q}</p><p class="a">${f.a}</p></div>
+  `).join('') + '</div>';
+}
+
+function localStrip() {
+  return `<div class="local-strip"><p><i class="ti ti-map-pin" style="font-size:13px;vertical-align:-2px;color:#1F4D3A"></i> Located in <strong>Dhanori, Pune</strong> — convenient for patients from Viman Nagar, Kharadi, Yerawada, Lohegaon and Wagholi.</p></div>`;
+}
+
+function renderTreatmentPage(page, otherKey, otherLabel) {
+  return `
+    <div class="hero-c">
+      <p class="eyebrow">Treatments</p>
+      <h1>${page.h1}</h1>
+      <p class="intro">${page.intro}</p>
+    </div>
+    ${quickCards(page.quick)}
+    <div class="grid-wrap">
+      <p class="gt">${page.gridTitle}</p>
+      <p class="gs">${page.gridSub}</p>
+      <div class="card-grid">
+        ${page.treatments.map(t => `
+          <div class="t-flip" onclick="this.classList.toggle('flipped')">
+            <div class="t-flip-inner">
+              <div class="t-face front">
+                <img src="${t.img}" alt="${t.name}" loading="lazy">
+                <span class="f-tag">${t.tag}</span>
+                <div class="f-cap">${t.name}</div>
+              </div>
+              <div class="t-face back">
+                <span class="b-tag">${t.tag}</span>
+                <h3>${t.name}</h3><p>${t.desc}</p>
+                <span class="more">Learn more <i class="ti ti-arrow-right" style="font-size:12px"></i></span>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    ${greenBand(page.bandTitle, page.bandText)}
+    <div class="crosslink">Looking for something else? <a onclick="go('${otherKey}')">Explore our ${otherLabel} treatments <i class="ti ti-arrow-right" style="font-size:12px;vertical-align:-1px"></i></a></div>
+    ${faqBlock(page.faqs, 'Common questions')}
+    ${localStrip()}
+  `;
+}
+
+function renderConditionsPage() {
+  return `
+    <div class="hero-c">
+      <p class="eyebrow">Explore what we treat</p>
+      <h1>Aesthetic conditions we treat in Pune</h1>
+      <p class="intro">Everyone comes to us with a concern — thinning hair, stubborn acne scars, softening jawline. Start by picking yours below. We'll show you exactly which treatments we use and when to book.</p>
+    </div>
+    ${quickCards([
+      { icon: 'ti-droplet', label: 'Reduce hair loss' },
+      { icon: 'ti-sparkles', label: 'Fade acne scars' },
+      { icon: 'ti-syringe', label: 'Look younger' },
+      { icon: 'ti-body-scan', label: 'Remove unwanted hair' }
+    ])}
+    <div class="grid-wrap">
+      <p class="gt">All conditions we treat</p>
+      <p class="gs">13 concerns Dr Prachi treats at our Dhanori clinic.</p>
+      <div class="card-grid">
+        ${CONDITIONS.map(c => `
+          <div class="t-flip" onclick="goDetail('${c.id}')">
+            <div class="t-flip-inner">
+              <div class="t-face front">
+                <img src="${c.img}" alt="${c.name}" loading="lazy">
+                ${c.popular ? '<span class="f-tag" style="background:rgba(139,46,42,0.92)">Most searched</span>' : ''}
+                <div class="f-cap">${c.name}</div>
+              </div>
+              <div class="t-face back">
+                <h3>${c.name}</h3><p>${c.short}</p>
+                <span class="more">See treatments <i class="ti ti-arrow-right" style="font-size:12px"></i></span>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    ${greenBand("Not sure what you're dealing with?", "Book a diagnostic consultation. Dr Prachi will assess your concern, explain what's driving it, and recommend the right treatment plan — no pressure, no upsell.")}
+    ${faqBlock([
+      { q: 'Do I need to know my condition before booking?', a: "No. Start with a diagnostic consultation — Dr Prachi will identify what you have and explain what's driving it before recommending anything." },
+      { q: 'What if I have more than one concern?', a: 'Most patients do. We often build a plan that addresses two or three concerns together.' },
+      { q: 'How much does a consultation cost?', a: 'Consultations are ₹500 and include a full skin/hair evaluation. Fees are waived if you proceed with treatment on the same day.' },
+      { q: 'Do you offer WhatsApp booking?', a: 'Yes. WhatsApp us on +91 91725 64219 or use the Book form. We respond within 3 working hours.' }
+    ], 'Common questions before booking')}
+    ${localStrip()}
+  `;
+}
+
+function renderDetailPage(id) {
+  const d = DETAIL[id];
+  const c = CONDITIONS.find(x => x.id === id);
+  const selector = `
+    <div class="cd-select-bar">
+      <label>Preview another condition</label>
+      <select onchange="goDetail(this.value)">
+        ${CONDITIONS.map(x => `<option value="${x.id}" ${x.id === id ? 'selected' : ''}>${x.name}</option>`).join('')}
+      </select>
+    </div>`;
+  return `
+    ${selector}
+    <div class="cd-crumb"><a onclick="go('home')">Home</a> › <a onclick="go('cond')">Conditions</a> › <span class="cur">${d.h1.replace(' in Pune','')}</span></div>
+    <div class="cd-hero">
+      <div>
+        <p class="eyebrow">Condition we treat</p>
+        <h1>${d.h1}</h1>
+        <p class="sub">${d.sub}</p>
+        <button>Book at our Dhanori clinic <i class="ti ti-arrow-right" style="font-size:14px;vertical-align:-2px;margin-left:6px"></i></button>
+      </div>
+      <div class="imgbox"><div style="text-align:center;opacity:0.55"><i class="ti ${c.icon}" style="font-size:52px"></i><p style="font-size:11px;margin-top:8px">Hero image</p></div></div>
+    </div>
+    <div class="cd-under band-tint">
+      <div class="h-inner">
+        <h2>${d.uTitle}</h2>
+        ${d.uBody.map(p => `<p>${p}</p>`).join('')}
+        <p><strong style="color:#1F4D3A">When to book:</strong> ${d.when}</p>
+      </div>
+    </div>
+    <div class="cd-treats">
+      <h2>Treatments we offer</h2>
+      <p class="gs">Personalised protocols — often one, sometimes combined.</p>
+      ${d.treatments.map(t => `
+        <a class="cd-t-row">
+          <div class="ibox"><i class="ti ${t.icon}"></i></div>
+          <div>
+            <h3>${t.name}</h3><p>${t.desc}</p>
+            <div class="pills"><span class="p1">${t.pills[0]}</span><span class="p2">${t.pills[1]}</span></div>
+          </div>
+          <i class="ti ti-arrow-right" style="font-size:20px;color:#1F4D3A"></i>
+        </a>
+      `).join('')}
+    </div>
+    <div class="band-tint">${faqBlock(d.faqs, 'Frequently asked')}</div>
+    ${greenBand('Not sure which treatment fits?', 'Start with a consultation at our Dhanori clinic. Dr Prachi will assess and recommend the right protocol for you.')}
+    ${localStrip()}
+  `;
+}
+
+/* ================= ABOUT PAGE ================= */
+function renderAboutPage() {
+  return `
+    <div class="doctor-band" style="padding-top:12px;">
+      <div class="h-inner">
+        <div class="dphoto"><img src="website-images/photo-06.png" alt="Dr Prachi Chhindam"></div>
+        <div>
+          <p class="eyebrow">Meet our expert</p>
+          <h2>Dr Prachi Chhindam</h2>
+          <p class="cred">MDS, PGDCC, FMC, FAM (Germany) · Consultant Facio-Maxillary Surgeon, Aesthetic Surgeon &amp; Cosmetologist<br>Founder &amp; Director, Esthétics Clinical Care Center</p>
+          <p class="bio">Dr. Prachi Chhindam brings a unique, dual-specialty approach to beauty and wellness. As both a Facio-Maxillary Surgeon and Indo-German Board Certified Aesthetic Specialist, she seamlessly blends over 13 years of clinical expertise in craniofacial trauma, minor oral surgery, and advanced cosmetic procedures.</p>
+          <p class="bio">At the Esthetics Clinical Care Center in Pune, Dr. Prachi leads with a commitment to absolute safety and natural-looking artistry. Utilizing cutting-edge technologies — such as advanced lasers, specialized medical-grade peels, and regenerative therapies — she provides personalized solutions for skin rejuvenation, scar revision, and hair restoration.</p>
+          <p class="bio">Whether performing complex facial surgical procedures or non-surgical aesthetic enhancements, Dr. Prachi ensures every treatment is tailored precisely to individual facial anatomy, helping each patient look and feel their absolute best.</p>
+          <div class="chips">
+            <span class="chip"><i class="ti ti-star-filled" style="color:#C9A86A"></i>4.8 · 122 Google reviews</span>
+            <span class="chip"><i class="ti ti-certificate"></i>MDS certified</span>
+            <span class="chip"><i class="ti ti-map-pin"></i>Dhanori, Pune</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-wrap" style="border-top:none;">
+      <p class="gt" style="text-align:center;">Why patients choose us</p>
+      <p class="gs" style="text-align:center;">Three things we do differently.</p>
+      <div class="card-grid">
+        <div class="t-card">
+          <div class="ti-box"><i class="ti ti-stethoscope"></i></div>
+          <h3>Diagnosis before treatment</h3>
+          <p>Scalp evaluations, blood work, dermatoscopy — we identify the cause before recommending a protocol. You'll always know why a treatment was chosen.</p>
+        </div>
+        <div class="t-card">
+          <div class="ti-box"><i class="ti ti-scale"></i></div>
+          <h3>Surgical + non-surgical under one roof</h3>
+          <p>Because Dr Prachi practises both, you get an honest recommendation — not a push toward whichever option the clinic can offer.</p>
+        </div>
+        <div class="t-card">
+          <div class="ti-box"><i class="ti ti-shield-check"></i></div>
+          <h3>Protocols calibrated for Indian skin</h3>
+          <p>Every laser and peel protocol is specifically calibrated for South Asian skin tones — avoiding the pigmentation risks generic settings carry.</p>
+        </div>
+      </div>
+    </div>
+
+    ${greenBand('Come see us in person', 'The best way to know if we\'re the right fit is a conversation. Book a consultation at our Dhanori clinic — no pressure, no upsell.')}
+    ${localStrip()}
+  `;
+}
+
+/* ================= CONTACT PAGE ================= */
+function renderContactPage() {
+  return `
+    <div class="hero-c">
+      <p class="eyebrow">Contact us</p>
+      <h1>Get in touch</h1>
+      <p class="intro">Book a consultation, ask a question, or just find your way to us. We respond within 3 working hours.</p>
+    </div>
+
+    <div class="contact-cols" style="max-width:900px;margin:0 auto;padding:8px 24px 44px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+      <!-- Left: contact details -->
+      <div>
+        <div class="t-card" style="margin-bottom:14px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="ti-box" style="flex-shrink:0;"><i class="ti ti-map-pin"></i></div>
+            <div>
+              <h3>Visit the clinic</h3>
+              <p style="margin-top:4px;">Shop No-105, First Floor, Goodwill Square, Siddharth Nagar, Dhanori, Pune-411015</p>
+              <a style="font-family:'Montserrat',sans-serif;font-size:11px;color:#1F4D3A;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:inline-flex;align-items:center;gap:4px;margin-top:8px;">Get directions <i class="ti ti-arrow-right" style="font-size:12px"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="t-card" style="margin-bottom:14px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="ti-box" style="flex-shrink:0;"><i class="ti ti-phone"></i></div>
+            <div>
+              <h3>Call or WhatsApp</h3>
+              <p style="margin-top:4px;">+91 91725 64219<br>We respond within 3 working hours.</p>
+            </div>
+          </div>
+        </div>
+        <div class="t-card" style="margin-bottom:14px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="ti-box" style="flex-shrink:0;"><i class="ti ti-mail"></i></div>
+            <div>
+              <h3>Email</h3>
+              <p style="margin-top:4px;">esthetics.pune@gmail.com</p>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="ti-box" style="flex-shrink:0;"><i class="ti ti-clock"></i></div>
+            <div>
+              <h3>Hours</h3>
+              <p style="margin-top:4px;">Mon–Sat: 10 am – 1 pm &amp; 5 pm – 8 pm<br>Sun: By appointment</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="t-card" style="padding:24px;">
+        <h3 style="margin-bottom:4px;">Request a call back</h3>
+        <p style="margin-bottom:16px;">Leave your details and we'll call you — no pressure, no upsell.</p>
+        <label style="display:block;font-family:'Montserrat',sans-serif;font-size:11px;color:#1F4D3A;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Your name</label>
+        <input type="text" placeholder="Full name" style="width:100%;height:44px;padding:0 12px;border:1px solid rgba(31,77,58,0.15);border-radius:6px;font-family:'Open Sans',sans-serif;font-size:13px;background:#FBF7EC;margin-bottom:14px;">
+        <label style="display:block;font-family:'Montserrat',sans-serif;font-size:11px;color:#1F4D3A;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Phone</label>
+        <input type="tel" placeholder="+91" style="width:100%;height:44px;padding:0 12px;border:1px solid rgba(31,77,58,0.15);border-radius:6px;font-family:'Open Sans',sans-serif;font-size:13px;background:#FBF7EC;margin-bottom:14px;">
+        <label style="display:block;font-family:'Montserrat',sans-serif;font-size:11px;color:#1F4D3A;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">What's on your mind? (optional)</label>
+        <select style="width:100%;height:44px;padding:0 12px;border:1px solid rgba(31,77,58,0.15);border-radius:6px;font-family:'Open Sans',sans-serif;font-size:13px;background:#FBF7EC;margin-bottom:18px;">
+          <option>Choose your concern</option>
+          <option>Hair loss</option>
+          <option>Acne or scars</option>
+          <option>Anti-ageing</option>
+          <option>Laser hair reduction</option>
+          <option>Something else</option>
+        </select>
+        <button style="width:100%;height:48px;background:#1F4D3A;color:#FBF7EC;border:none;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;">Request a call back</button>
+      </div>
+    </div>
+
+    <!-- Map placeholder + entrance photo -->
+    <div class="band-tint" style="padding:36px 24px;">
+      <div class="map-cols" style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:stretch;">
+        <div style="background:rgba(31,77,58,0.08);border-radius:12px;min-height:260px;display:flex;align-items:center;justify-content:center;color:#1F4D3A;">
+          <div style="text-align:center;opacity:0.6;">
+            <i class="ti ti-map-2" style="font-size:44px;"></i>
+            <p style="font-size:12px;margin-top:8px;">Google Maps embed — Esthétics Clinical Care Centre, Dhanori</p>
+          </div>
+        </div>
+        <div style="border-radius:12px;overflow:hidden;">
+          <img src="website-images/clinic-02.jpg" alt="Clinic entrance, Goodwill Square" style="width:100%;height:100%;object-fit:cover;display:block;min-height:260px;">
+        </div>
+      </div>
+    </div>
+
+    ${localStrip()}
+  `;
+}
+
+/* ================= DROPDOWNS (click to open) ================= */
+function toggleDD(el) {
+  const dd = el.closest('.dd');
+  const wasOpen = dd.classList.contains('open');
+  closeAllDD();
+  if (!wasOpen) dd.classList.add('open');
+}
+function closeAllDD() {
+  document.querySelectorAll('.dd.open').forEach(d => d.classList.remove('open'));
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.dd')) closeAllDD();
+});
+
+
+/* ================= MOBILE AUTO-FLIP (touch devices) ================= */
+const IS_TOUCH = window.matchMedia('(hover: none)').matches;
+let flipObserver = null;
+function initAutoFlip() {
+  if (!IS_TOUCH) return;
+  if (flipObserver) flipObserver.disconnect();
+  flipObserver = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      en.target.classList.toggle('flipped', en.intersectionRatio >= 0.75);
+    });
+  }, { threshold: [0, 0.75] });
+  document.querySelectorAll('.t-flip').forEach(el => flipObserver.observe(el));
+}
+
+/* ================= ROUTER ================= */
+function setNav(key) {
+  document.querySelectorAll('.nav .menu a[data-nav]').forEach(a => {
+    a.classList.toggle('active', a.dataset.nav === key);
+  });
+}
+
+function go(key) {
+  closeAllDD();
+  const m = document.querySelector('.nav .menu'); if (m) m.classList.remove('open');
+  window.scrollTo(0, 0);
+  if (key === 'home') {
+    homeEl.classList.add('visible');
+    dyn.classList.remove('visible');
+    setNav('home');
+    return;
+  }
+  homeEl.classList.remove('visible');
+  dyn.classList.add('visible');
+  if (key === 'ns') { dyn.innerHTML = renderTreatmentPage(NS_PAGE, 's', 'surgical'); setNav('treat'); }
+  else if (key === 's') { dyn.innerHTML = renderTreatmentPage(S_PAGE, 'ns', 'non-surgical'); setNav('treat'); }
+  else if (key === 'drip') { dyn.innerHTML = renderTreatmentPage(DRIP_PAGE, 'ns', 'non-surgical'); setNav('treat'); }
+  else if (key === 'cond') { dyn.innerHTML = renderConditionsPage(); setNav('cond'); }
+  else if (key === 'about') { dyn.innerHTML = renderAboutPage(); setNav('about'); }
+  else if (key === 'contact') { dyn.innerHTML = renderContactPage(); setNav('contact'); }
+  initAutoFlip();
+}
+
+function goDetail(id) {
+  closeAllDD();
+  const m2 = document.querySelector('.nav .menu'); if (m2) m2.classList.remove('open');
+  window.scrollTo(0, 0);
+  homeEl.classList.remove('visible');
+  dyn.classList.add('visible');
+  dyn.innerHTML = renderDetailPage(id);
+  setNav('cond');
+  initAutoFlip();
+}
+
+/* ================= HOME CAROUSEL ================= */
+(function(){
+  const slides = [
+    { src: 'website-images/clinic-01.jpg', cap: 'Reception & waiting area' },
+    { src: 'website-images/clinic-02.jpg', cap: 'Clinic entrance — Goodwill Square, Dhanori' },
+    { src: 'website-images/clinic-03.jpg', cap: 'Find us — Goodwill Square, Dhanori' },
+    { src: 'website-images/clinic-04.jpg', cap: 'Consultation cabin' },
+    { src: 'website-images/clinic-05.jpg', cap: 'Treatment room' }
+  ];
+  let idx = 0;
+  const img = document.getElementById('c-img');
+  const cap = document.getElementById('c-cap');
+  const dots = document.getElementById('c-dots');
+  function render() {
+    img.src = slides[idx].src;
+    cap.textContent = slides[idx].cap;
+    dots.innerHTML = slides.map((_, i) => '<div class="dot ' + (i === idx ? 'active' : '') + '" data-i="' + i + '"></div>').join('');
+    dots.querySelectorAll('.dot').forEach(d => d.addEventListener('click', () => { idx = +d.dataset.i; render(); }));
+  }
+  document.getElementById('c-prev').addEventListener('click', () => { idx = (idx - 1 + slides.length) % slides.length; render(); });
+  document.getElementById('c-next').addEventListener('click', () => { idx = (idx + 1) % slides.length; render(); });
+  setInterval(() => { idx = (idx + 1) % slides.length; render(); }, 4500);
+  render();
+})();
+
+/* ================= FILM-STRIPS (shared arrow logic) ================= */
+document.querySelectorAll('.strip-arrow').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const strip = document.getElementById(btn.dataset.strip);
+    if (!strip) return;
+    const step = strip.querySelector('.strip-card').offsetWidth + 12;
+    strip.scrollBy({ left: btn.classList.contains('prev') ? -step : step, behavior: 'smooth' });
+  });
+});
+
+go('home');
+</script>
+
+<div class="m-actionbar">
+  <a class="m-call" href="tel:+919172564219"><i class="ti ti-phone"></i> Call now</a>
+  <a class="m-wa" href="https://wa.me/919172564219?text=Hi%2C%20I%27d%20like%20to%20book%20a%20consultation%20at%20Esth%C3%A9tics%20Clinical%20Care%20Center."><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+</div>
+<button class="mv-btn" id="mv-btn"><i class="ti ti-device-mobile"></i> Mobile view</button>
+<div class="mv-overlay" id="mv-overlay">
+  <button class="mv-close" onclick="document.getElementById('mv-overlay').classList.remove('open');document.getElementById('mv-frame').src='';">✕</button>
+  <div class="mv-phone"><iframe id="mv-frame"></iframe></div>
+</div>
+<script>
+(function(){
+  if (window.self !== window.top) { document.getElementById('mv-btn').style.display = 'none'; return; }
+  document.getElementById('mv-btn').addEventListener('click', () => {
+    document.getElementById('mv-frame').src = window.location.href;
+    document.getElementById('mv-overlay').classList.add('open');
+  });
+})();
+</script>
+</body>
+</html>
